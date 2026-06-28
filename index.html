@@ -1279,14 +1279,6 @@ function renderManualItems(){
 function chQ(id,d){const e=el(id);if(!e)return;e.value=Math.max(0,Math.round((parseFloat(e.value)||0+d)*10)/10);}
 
 function getLoadData(){
-  // From confirmed QR scans
-  const data={};
-  confirmedBoxes.forEach(box=>{
-    const c=box.color||'Unknown';
-    if(!data[c])data[c]={};
-    data[c][box.materialId]=(data[c][box.materialId]||0)+box.qty;
-  });
-function getLoadData(){
   const data={};
   // From confirmed QR scans
   confirmedBoxes.forEach(box=>{
@@ -1300,7 +1292,6 @@ function getLoadData(){
     data[item.color][item.matId]=(data[item.color][item.matId]||0)+item.qty;
   });
   return data;
-}
 }
 
 function buildLoadSummary(){
